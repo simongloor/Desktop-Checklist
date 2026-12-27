@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <!-- Run on the newest installed runtime, e.g. .NET 10 LTS. -->
+    <RollForward>LatestMajor</RollForward>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DesktopChecklist</RootNamespace>
+    <AssemblyName>DesktopChecklist</AssemblyName>
+  </PropertyGroup>
+
+</Project>

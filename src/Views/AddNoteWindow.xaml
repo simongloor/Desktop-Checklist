@@ -1,0 +1,21 @@
+<Window x:Class="DesktopChecklist.Views.AddNoteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Desktop-Checklist"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False"
+        Background="{StaticResource NoteHeaderBrush}">
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="New sticky note" Click="OnAddClick" />
+            <Separator />
+            <MenuItem Header="Exit" Click="OnExitClick" />
+        </ContextMenu>
+    </Window.ContextMenu>
+    <Button x:Name="AddButton" Style="{StaticResource FlatButton}"
+            AutomationProperties.Name="New sticky note"
+            ToolTip="Click to add a sticky note, drag to move"
+            Content="+" FontSize="28" Padding="0,0,0,4"
+            Click="OnAddClick"
+            PreviewMouseLeftButtonDown="OnMouseDown"
+            PreviewMouseMove="OnMouseMove" />
+</Window>

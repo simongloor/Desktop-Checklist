@@ -8,6 +8,7 @@ A lightweight Windows program that puts checklists on your desktop as sticky not
 - Starts automatically with Windows.
 - Shows a small sticky note with a **+** on the desktop. Clicking it creates a new sticky note.
 - All sticky notes, including the **+** note, can be moved around.
+- Sticky notes stay on the desktop, behind other windows.
 - Sticky notes are saved whenever they change and restored on restart.
 
 ### Sticky notes
@@ -19,3 +20,25 @@ A lightweight Windows program that puts checklists on your desktop as sticky not
 
 - Lightweight.
 - Functionality lives within cleanly named folders and files.
+
+## Usage
+
+- **Add a note:** click the **+** note. **Move a note:** drag the bar at its top. The **+** note can be dragged directly.
+- **Items:** Enter adds an item below, Backspace in an empty item removes it.
+- **Delete a note:** click the bin icon, then "Delete?".
+- **Exit:** right-click the **+** note.
+- **Turn off starting with Windows:** use "Startup apps" in Task Manager.
+
+Notes are stored in `%AppData%\Desktop-Checklist\notes.json`.
+
+## Development
+
+Requires the .NET 9 SDK or later. The app is built with C# and WPF.
+
+```
+dotnet run --project src
+dotnet publish src -c Release -o publish
+```
+
+- `dotnet run` starts a debug build, which keeps separate data and does not start with Windows.
+- `publish\DesktopChecklist.exe` is the real app. It registers itself to start with Windows from the folder it is run from, so put it in its final location first.
