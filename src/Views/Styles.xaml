@@ -3,6 +3,8 @@
 
     <SolidColorBrush x:Key="NoteBrush" Color="#FFF7D1" />
     <SolidColorBrush x:Key="NoteHeaderBrush" Color="#FFEB9C" />
+    <SolidColorBrush x:Key="CompleteNoteBrush" Color="#E6E6E6" />
+    <SolidColorBrush x:Key="CompleteNoteHeaderBrush" Color="#D0D0D0" />
     <SolidColorBrush x:Key="NoteTextBrush" Color="#333333" />
     <SolidColorBrush x:Key="NoteMutedBrush" Color="#6E6750" />
     <SolidColorBrush x:Key="NoteHoverBrush" Color="#22000000" />

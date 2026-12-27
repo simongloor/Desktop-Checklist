@@ -14,6 +14,7 @@ A lightweight Windows program that puts checklists on your desktop as sticky not
 ### Sticky notes
 - Each sticky note has a title and a body.
 - The body consists of lists whose items can be checked.
+- A sticky note turns grey when all its items are checked.
 - A reset icon at the top right unchecks all items on that sticky note.
 
 ## Architecture Goals

@@ -4,12 +4,32 @@
         Title="Sticky note"
         WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False"
         SizeToContent="Height" MinHeight="120" MaxHeight="600"
-        Background="{StaticResource NoteBrush}" FontSize="14"
+        FontSize="14"
         MouseLeftButtonDown="OnDrag">
+    <Window.Style>
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource NoteBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsComplete}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource CompleteNoteBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Style>
     <DockPanel>
         <!-- Drag handle -->
-        <Border DockPanel.Dock="Top" Height="16" Cursor="SizeAll"
-                Background="{StaticResource NoteHeaderBrush}" />
+        <Border DockPanel.Dock="Top" Height="16" Cursor="SizeAll">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{StaticResource NoteHeaderBrush}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsComplete}" Value="True">
+                            <Setter Property="Background" Value="{StaticResource CompleteNoteHeaderBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
 
         <!-- Title and reset -->
         <DockPanel DockPanel.Dock="Top" Margin="10,6,6,4">

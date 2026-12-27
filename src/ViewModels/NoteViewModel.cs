@@ -8,6 +8,7 @@ public sealed class NoteViewModel : ObservableObject
     private string _title;
     private double _left;
     private double _top;
+    private bool _isComplete;
 
     public NoteViewModel(Note note)
     {
@@ -18,8 +19,10 @@ public sealed class NoteViewModel : ObservableObject
         foreach (var item in note.Items)
             Items.Add(Track(new ChecklistItemViewModel(item)));
 
+        UpdateIsComplete();
+
         PropertyChanged += (_, _) => Changed?.Invoke();
-        Items.CollectionChanged += (_, _) => Changed?.Invoke();
+        Items.CollectionChanged += (_, _) => OnItemsChanged();
     }
 
     /// <summary>Raised when anything that needs saving has changed.</summary>
@@ -45,6 +48,13 @@ public sealed class NoteViewModel : ObservableObject
         set => SetProperty(ref _top, value);
     }
 
+    /// <summary>True when every item is checked. Items without text are ignored.</summary>
+    public bool IsComplete
+    {
+        get => _isComplete;
+        private set => SetProperty(ref _isComplete, value);
+    }
+
     public ChecklistItemViewModel InsertItem(int index)
     {
         var item = Track(new ChecklistItemViewModel(new ChecklistItem("", false)));
@@ -62,7 +72,19 @@ public sealed class NoteViewModel : ObservableObject
 
     private ChecklistItemViewModel Track(ChecklistItemViewModel item)
     {
-        item.PropertyChanged += (_, _) => Changed?.Invoke();
+        item.PropertyChanged += (_, _) => OnItemsChanged();
         return item;
+    }
+
+    private void OnItemsChanged()
+    {
+        UpdateIsComplete();
+        Changed?.Invoke();
+    }
+
+    private void UpdateIsComplete()
+    {
+        var items = Items.Where(item => !string.IsNullOrWhiteSpace(item.Text)).ToList();
+        IsComplete = items.Count > 0 && items.All(item => item.IsChecked);
     }
 }
