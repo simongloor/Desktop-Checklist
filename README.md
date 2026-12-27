@@ -22,6 +22,34 @@ A lightweight Windows program that puts checklists on your desktop as sticky not
 - Lightweight.
 - Functionality lives within cleanly named folders and files.
 
+## Installation
+
+Requires Windows 10 or 11. Put the downloaded repo in the folder where you want to keep it, then:
+
+1. Install the .NET 10 SDK using powershell:
+
+   ```
+   winget install Microsoft.DotNet.SDK.10
+   ```
+
+2. Open a new PowerShell window in the repo folder and build the app:
+
+   ```
+   dotnet publish src -c Release -o publish
+   ```
+
+3. Start it:
+
+   ```
+   .\publish\DesktopChecklist.exe
+   ```
+
+Run the commands one at a time. If `dotnet publish` reports that only one project can be specified (MSB1008), two commands were probably pasted as one line.
+
+From then on, the app starts with Windows from this folder. If you move the folder, run the exe once from its new location.
+
+To update, right-click the **+** note and choose **Exit**, get the latest version of the repo, then repeat steps 2 and 3. Your notes are kept.
+
 ## Usage
 
 - **Add a note:** click the **+** note. **Move a note:** drag the bar at its top. The **+** note can be dragged directly.
